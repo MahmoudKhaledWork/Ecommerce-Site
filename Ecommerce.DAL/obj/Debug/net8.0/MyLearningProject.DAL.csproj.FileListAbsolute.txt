@@ -1,0 +1,12 @@
+D:\route\New MVC\Neww\MyLearningProject\MyLearningProject.DAL\obj\Debug\net8.0\MyLearningProject.DAL.csproj.AssemblyReference.cache
+D:\route\New MVC\Neww\MyLearningProject\MyLearningProject.DAL\obj\Debug\net8.0\MyLearningProject.DAL.GeneratedMSBuildEditorConfig.editorconfig
+D:\route\New MVC\Neww\MyLearningProject\MyLearningProject.DAL\obj\Debug\net8.0\MyLearningProject.DAL.AssemblyInfoInputs.cache
+D:\route\New MVC\Neww\MyLearningProject\MyLearningProject.DAL\obj\Debug\net8.0\MyLearningProject.DAL.AssemblyInfo.cs
+D:\route\New MVC\Neww\MyLearningProject\MyLearningProject.DAL\obj\Debug\net8.0\MyLearningProject.DAL.csproj.CoreCompileInputs.cache
+D:\route\New MVC\Neww\MyLearningProject\MyLearningProject.DAL\bin\Debug\net8.0\MyLearningProject.DAL.deps.json
+D:\route\New MVC\Neww\MyLearningProject\MyLearningProject.DAL\bin\Debug\net8.0\MyLearningProject.DAL.dll
+D:\route\New MVC\Neww\MyLearningProject\MyLearningProject.DAL\bin\Debug\net8.0\MyLearningProject.DAL.pdb
+D:\route\New MVC\Neww\MyLearningProject\MyLearningProject.DAL\obj\Debug\net8.0\MyLearningProject.DAL.dll
+D:\route\New MVC\Neww\MyLearningProject\MyLearningProject.DAL\obj\Debug\net8.0\refint\MyLearningProject.DAL.dll
+D:\route\New MVC\Neww\MyLearningProject\MyLearningProject.DAL\obj\Debug\net8.0\MyLearningProject.DAL.pdb
+D:\route\New MVC\Neww\MyLearningProject\MyLearningProject.DAL\obj\Debug\net8.0\ref\MyLearningProject.DAL.dll

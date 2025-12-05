@@ -1,0 +1,42 @@
+﻿@using Ecommerce.DAL.Entities
+@model Order
+
+@{
+    ViewData["Title"] = "Order Details";
+}
+
+<h2 class="mb-4">Order #@Model.Id Details</h2>
+
+<div class="card bg-dark text-white mb-4 shadow">
+    <div class="card-body">
+        <h4 class="card-title">User: @Model.AppUser?.UserName</h4>
+        <p><strong>Order Date:</strong> @Model.OrderDate</p>
+        <p><strong>Total Price:</strong> @Model.TotalPrice.ToString("C")</p>
+    </div>
+</div>
+
+<h4>Order Items</h4>
+
+<table class="table table-bordered table-dark table-striped">
+    <thead>
+        <tr>
+            <th>Product</th>
+            <th>Unit Price</th>
+            <th>Quantity</th>
+            <th>Subtotal</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.OrderItems)
+        {
+            <tr>
+                <td>@item.Product?.Name</td>
+                <td>@item.UnitPrice.ToString("C")</td>
+                <td>@item.Quantity</td>
+                <td>@(item.UnitPrice * item.Quantity)</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="MyOrders" class="btn btn-secondary">Back</a>

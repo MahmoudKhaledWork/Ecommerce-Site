@@ -1,0 +1,134 @@
+﻿@model ProductEditViewModel
+
+@{
+    ViewData["Title"] = "Product Details";
+    var canManage = User.IsInRole("Admin") || User.IsInRole("CoLeader") || User.IsInRole("Leader") || User.IsInRole("Uploader");
+}
+
+<div class="container py-4">
+    <h2 class="mb-4">Product Details - @Model.Name</h2>
+
+    <div class="row">
+        <!-- ========================= -->
+        <!-- Product Edit Card -->
+        <!-- ========================= -->
+        <div class="col-md-6">
+            <div class="card shadow-sm border-2 bg-black mb-4">
+                <div class="card-body">
+                    <h3 class="text-light card-title text-center mb-4">Edit Product</h3>
+
+                    <form asp-action="Edit" method="post" enctype="multipart/form-data">
+                        <input type="hidden" asp-for="Id" />
+
+                        <div class="mb-3">
+                            <label asp-for="Name" class="form-label text-light"></label>
+                            <input asp-for="Name" class="form-control" />
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Price" class="form-label text-light"></label>
+                            <input asp-for="Price" class="form-control" />
+                            <span asp-validation-for="Price" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="BrandId" class="form-label text-light"></label>
+                            <select asp-for="BrandId" asp-items="Model.BrandList" class="form-select"></select>
+                            <span asp-validation-for="BrandId" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="CategoryId" class="form-label text-light"></label>
+                            <select asp-for="CategoryId" asp-items="Model.CategoryList" class="form-select"></select>
+                            <span asp-validation-for="CategoryId" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Image" class="form-label text-light">Product Image</label>
+                            <input asp-for="Image" type="file" class="form-control" />
+                            <span asp-validation-for="Image" class="text-danger"></span>
+
+                            @if (!string.IsNullOrEmpty(Model.CurrentImageName))
+                            {
+                                <div class="mt-2">
+                                    <p class="text-light">Current Image:</p>
+                                    <img src="~/Files/Products/@Model.CurrentImageName"
+                                         alt="@Model.Name"
+                                         style="height:150px; width:auto;" />
+                                </div>
+                            }
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Index" class="btn btn-secondary">Back</a>
+                            @if (canManage)
+                            {
+                                <button type="submit" class="btn btn-danger">Save Changes</button>
+                            }
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================= -->
+        <!-- Approval Status Card -->
+        <!-- ========================= -->
+        <div class="col-md-6">
+            <div class="card shadow-sm border-2 mb-4">
+                <div class="card-body">
+                    <h3 class="card-title text-center mb-4">Approval Status</h3>
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th>ApprovedBy</th>
+                                <th>Approved At</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var role in new[] { "Leader", "CoLeader", "Admin" })
+                            {
+                                var approval = Model.Approvals.FirstOrDefault(a => a.Role == role);
+                                <tr>
+                                    <td>@role</td>
+                                    <td>@(approval != null ? approval.Status : "Pending")</td>
+                                    <td>@(approval != null ? approval.UserName : "-")</td>
+                                    <td>@(approval != null ? approval.ApprovedAt.ToString("g") : "-")</td>
+                                    <td>
+                                        @if ((approval == null || approval.Status != "Approved") && User.IsInRole(role))
+                                        {
+                                            <form asp-controller="Approval" asp-action="Approve" method="post" class="d-inline">
+                                                <input type="hidden" name="productId" value="@Model.Id" />
+                                                <input type="hidden" name="role" value="@role" />
+                                                <button type="submit" class="btn btn-success btn-sm">Approve</button>
+                                                @Html.AntiForgeryToken()
+                                            </form>
+                                            <form asp-controller="Approval" asp-action="Reject" method="post" class="d-inline">
+                                                <input type="hidden" name="productId" value="@Model.Id" />
+                                                <input type="hidden" name="role" value="@role" />
+                                                <button type="submit" class="btn btn-danger btn-sm">Reject</button>
+                                                @Html.AntiForgeryToken()
+                                            </form>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">Action not allowed</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

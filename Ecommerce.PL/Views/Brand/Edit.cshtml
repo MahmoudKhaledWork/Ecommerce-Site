@@ -1,0 +1,56 @@
+﻿@model BrandEditViewModel
+
+@{
+    ViewData["Title"] = "Edit Brand";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow bg-dark text-light mt-4">
+            <div class="card-body">
+                <h3 class="card-title text-center mb-4">Edit Brand</h3>
+
+                <form asp-action="Edit" enctype="multipart/form-data">
+                    <input type="hidden" asp-for="Id" />
+
+                    <div asp-validation-summary="All" class="text-danger"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Name" class="form-label"></label>
+                        <input asp-for="Name" class="form-control" />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>  
+                    
+                    <div class="mb-3">
+                        <label asp-for="Description" class="form-label"></label>
+                        <input asp-for="Description" class="form-control" />
+                        <span asp-validation-for="Description" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Current Image</label>
+                        @if (!string.IsNullOrEmpty(Model.CurrentImageUrl))
+                        {
+                            <img src="~/Files/Brands/@Model.CurrentImageUrl" class="card-img-top" alt="@Model.Name" style="height: 250px; object-fit: cover;">
+                        }
+                        else
+                        {
+                            <p class="text-muted">No Image Available</p>
+                        }
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Image" class="form-label">Change Image</label>
+                        <input asp-for="Image" type="file" class="form-control" />
+                        <span asp-validation-for="Image" class="text-danger"></span>
+                    </div>
+
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-warning px-4">Save</button>
+                        <a asp-action="Index" class="btn btn-secondary px-4">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

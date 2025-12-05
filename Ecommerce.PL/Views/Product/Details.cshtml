@@ -1,0 +1,46 @@
+﻿@model ProductViewModel
+
+@{
+    ViewData["Title"] = "Delete Product";
+}
+
+<div class="container">
+    <div class="row justify-content-center mt-4">
+        <div class="col-md-6">
+            <div class="card shadow-lg border-2" style="border-radius: 12px;">
+                <form asp-action="Details" method="get" class="mt-4 text-center">
+                    <input type="hidden" asp-for="Id" />
+                    <h2 class="card-title text-danger fw-bold text-center mb-4">
+                        Product Details
+                    </h2>
+
+                    @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                    {                   
+                        <img src="~/Files/Products/@Model.ImageUrl" class="card-img-top" alt="@Model.Name"
+                             style="height: 250px; object-fit: cover;">
+                    }
+                    else
+                    {
+                        <div class="bg-light rounded-top d-flex align-items-center justify-content-center"
+                             style="height: 300px;">
+                            <span class="text-muted">No Image Available</span>
+                        </div>
+                    }
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">@Model.Name</h5>
+                        <hr />
+                        <p><strong>Price:</strong> $@Model.Price.ToString("F2")</p>
+                        <p><strong>Brand:</strong> @(Model.BrandName ?? "N/A")</p>
+                        <p><strong>Category:</strong> @(Model.CategoryName ?? "N/A")</p>
+                    
+                    </div>
+
+                    <div class="d-flex justify-content-center gap-3 mb-3">
+                        <button type="submit" class="btn btn-warning px-4">Edit</button>
+                        <a asp-action="Index" class="btn btn-secondary px-4">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

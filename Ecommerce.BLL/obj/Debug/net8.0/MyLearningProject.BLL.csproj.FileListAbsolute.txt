@@ -1,0 +1,15 @@
+D:\route\New MVC\Neww\MyLearningProject\MyLearningProject.BLL\obj\Debug\net8.0\MyLearningProject.BLL.csproj.AssemblyReference.cache
+D:\route\New MVC\Neww\MyLearningProject\MyLearningProject.BLL\obj\Debug\net8.0\MyLearningProject.BLL.GeneratedMSBuildEditorConfig.editorconfig
+D:\route\New MVC\Neww\MyLearningProject\MyLearningProject.BLL\obj\Debug\net8.0\MyLearningProject.BLL.AssemblyInfoInputs.cache
+D:\route\New MVC\Neww\MyLearningProject\MyLearningProject.BLL\obj\Debug\net8.0\MyLearningProject.BLL.AssemblyInfo.cs
+D:\route\New MVC\Neww\MyLearningProject\MyLearningProject.BLL\obj\Debug\net8.0\MyLearningProject.BLL.csproj.CoreCompileInputs.cache
+D:\route\New MVC\Neww\MyLearningProject\MyLearningProject.BLL\bin\Debug\net8.0\MyLearningProject.BLL.deps.json
+D:\route\New MVC\Neww\MyLearningProject\MyLearningProject.BLL\bin\Debug\net8.0\MyLearningProject.BLL.dll
+D:\route\New MVC\Neww\MyLearningProject\MyLearningProject.BLL\bin\Debug\net8.0\MyLearningProject.BLL.pdb
+D:\route\New MVC\Neww\MyLearningProject\MyLearningProject.BLL\bin\Debug\net8.0\MyLearningProject.DAL.dll
+D:\route\New MVC\Neww\MyLearningProject\MyLearningProject.BLL\bin\Debug\net8.0\MyLearningProject.DAL.pdb
+D:\route\New MVC\Neww\MyLearningProject\MyLearningProject.BLL\obj\Debug\net8.0\MyLearni.4BA81384.Up2Date
+D:\route\New MVC\Neww\MyLearningProject\MyLearningProject.BLL\obj\Debug\net8.0\MyLearningProject.BLL.dll
+D:\route\New MVC\Neww\MyLearningProject\MyLearningProject.BLL\obj\Debug\net8.0\refint\MyLearningProject.BLL.dll
+D:\route\New MVC\Neww\MyLearningProject\MyLearningProject.BLL\obj\Debug\net8.0\MyLearningProject.BLL.pdb
+D:\route\New MVC\Neww\MyLearningProject\MyLearningProject.BLL\obj\Debug\net8.0\ref\MyLearningProject.BLL.dll

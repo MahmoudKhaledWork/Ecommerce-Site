@@ -1,0 +1,181 @@
+﻿@model PaginatedListViewModel<ProductViewModel>
+
+@{
+    ViewData["Title"] = "Products";
+    var CanUpload = User.IsInRole("Uploader");
+}
+
+<h2>Products</h2>
+
+@if (CanUpload)
+{
+    <a asp-action="Create" class="btn btn-primary mb-3">Create New Product</a>
+} 
+@if (!Model.CanManage){
+<a asp-controller="Orders" asp-action="MyOrders" class="btn btn-info mb-3">My Orders</a>
+}
+
+<!-- Search & Filters -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card shadow-sm border-2">
+            <div class="card-body">
+                <h5 class="card-title mb-3">Search & Filters</h5>
+                <form asp-action="Index" method="get" class="row g-3 align-items-center">
+                    <div class="col-md-3">
+                        <div class="input-group">
+                            <input type="text" name="searchTerm" class="form-control border-secondary"
+                                   placeholder="Search products..." value="@Model.Search" />
+                            <button type="submit" class="btn btn-danger">Search</button>
+                        </div>
+                    </div>
+                    <div class="col-md-1">
+                        @if (!string.IsNullOrEmpty(Model.Search))
+                        {
+                            <a asp-action="Index" class="btn btn-outline-secondary">Clear</a>
+                        }
+                    </div>
+                    <div class="col-md-2">
+                        <select name="brandId" class="form-select border-secondary" onchange="this.form.submit()">
+                            <option value="">All Brands</option>
+                            @foreach (var brand in Model.Brands)
+                            {
+                                <option value="@brand.Value" selected="@brand.Selected">@brand.Text</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <select name="CategoryId" class="form-select border-secondary" onchange="this.form.submit()">
+                            <option value="">All Category</option>
+                            @foreach (var Category in Model.Categories)
+                            {
+                                <option value="@Category.Value" selected="@Category.Selected">@Category.Text</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <select name="orderBy" class="form-select border-secondary" onchange="this.form.submit()">
+                            <option value="name" selected="@(Model.OrderBy == "name")">Name</option>
+                            <option value="price" selected="@(Model.OrderBy == "price")">Price</option>
+                            <option value="brand" selected="@(Model.OrderBy == "brand")">Brand</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <select name="sortOrder" class="form-select border-secondary" onchange="this.form.submit()">
+                            <option value="Asc" selected="@(Model.SortOrder == "Asc")">Asc</option>
+                            <option value="Desc" selected="@(Model.SortOrder == "Desc")">Desc</option>
+                        </select>
+                    </div>
+
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Multiple Product Selection Form -->
+<form asp-controller="Orders" asp-action="Create" method="post">
+    @if (Model == null || !Model.Items.Any())
+    {
+        <div class="alert alert-warning text-center">
+            <h4>No Products Found</h4>
+            @if (Model.CanManage)
+            {
+                <a asp-action="Create" class="btn btn-danger mt-2">Create New Product</a>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            @for (int i = 0; i < Model.Items.Count; i++)
+            {
+                var product = Model.Items[i];
+                <div class="col">
+                    <div class="card shadow-sm border-2 h-100">
+                        <!-- Image -->
+                        @if (!string.IsNullOrEmpty(product.ImageUrl))
+                        {
+                            <img src="~/Files/Products/@product.ImageUrl" class="card-img-top" alt="@product.Name"
+                                 style="height: 250px; object-fit: cover;">
+                        }
+                        else
+                        {
+                            <div class="d-flex align-items-center justify-content-center" style="height: 250px;">
+                                <span class="text-muted">No Image</span>
+                            </div>
+                        }
+
+                        <div class="card-body">
+                            <h5 class="card-title">@product.Name</h5>
+                            <p class="card-text mb-1"><strong>Brand:</strong> @product.BrandName</p>
+                            <p class="card-text text-success fw-bold">Price: $@product.Price.ToString("F2")</p>
+                            @if (Model.CanManage)
+                            {
+                                <!-- Approval Status -->
+                                <div class="mb-2">
+                                    <strong>Approvals:</strong>
+                                    <ul class="list-unstyled mb-0">
+                                        <li>
+                                            CoLeader: <span class="badge bg-@(product.CoLeaderApproved ? "success" : "warning")">
+                                                @(product.CoLeaderApproved ? "Approved" : "Pending")
+                                            </span>
+                                        </li>
+                                        <li>
+                                            Leader: <span class="badge bg-@(product.LeaderApproved ? "success" : "warning")">
+                                                @(product.LeaderApproved ? "Approved" : "Pending")
+                                            </span>
+
+                                        </li>
+                                        <li>
+                                            Admin: <span class="badge bg-@(product.AdminApproved ? "success" : "warning")">
+                                                @(product.AdminApproved ? "Approved" : "Pending")
+                                            </span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            }
+                        </div>
+                        @if(!Model.CanManage){
+                        <div class="card-footer d-flex gap-2 align-items-center">
+                            <input type="checkbox" name="productIds" value="@product.Id" class="form-check-input" />
+                            <input type="number" name="quantities" value="1" min="1" class="form-control" style="width: 80px;" />
+                        </div>
+                        }
+
+                        <div class="card-footer d-flex flex-wrap gap-2 border-top">
+                            @if (Model.CanManage)
+                            {
+                                <a asp-action="Edit" asp-route-id="@product.Id" class="btn btn-sm btn-outline-warning">Edit</a>
+                                <a asp-action="Delete" asp-route-id="@product.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+                            }
+                            <a asp-action="Details" asp-route-id="@product.Id" class="btn btn-sm btn-outline-info">Details</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+        @if (!Model.CanManage)
+        {
+        <div class="mt-3">
+            <button type="submit" class="btn btn-success btn-lg">Order Selected Products</button>
+        </div>
+        }
+    }
+</form>
+
+<!-- Pagination -->
+@if (Model != null && Model.TotalCount > Model.PageSize)
+{
+    <nav class="mt-3">
+        <ul class="pagination">
+            @for (int i = 1; i <= Model.TotalPages; i++)
+            {
+                <li class="page-item @(i == Model.PageIndex ? "active" : "")">
+                    <a class="page-link" asp-action="Index" asp-route-pageIndex="@i">@i</a>
+                </li>
+            }
+        </ul>
+    </nav>
+}

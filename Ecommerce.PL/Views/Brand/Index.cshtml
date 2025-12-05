@@ -1,0 +1,60 @@
+﻿@model IEnumerable<BrandViewModel>
+
+@{
+    ViewData["Title"] = "Brands";
+    var CanMange = User.IsInRole("Uploader") || User.IsInRole("Admin")
+    || User.IsInRole("Leader") || User.IsInRole("CoLeader");
+}
+
+<div class="container py-4">
+    <h1 class="mb-4">Brands</h1>
+
+    <div class="mb-3">
+        <a asp-action="Create" class="btn btn-danger">
+            <i class="fas fa-plus"></i> Create New Brand
+        </a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-warning text-center">
+            <h4>No Brands Found</h4>
+        </div>
+    }
+    else
+    {
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            @foreach (var brand in Model)
+            {
+                <div class="col">
+                    <div class="card shadow-sm border-2 h-100">
+                        <!-- Brand Image -->
+                        @if (!string.IsNullOrEmpty(brand.ImageUrl))
+                        {
+                            <img src="~/Files/Brands/@brand.ImageUrl" class="card-img-top" alt="@brand.Name" style="height: 250px; object-fit: cover;">
+                        }
+                        else
+                        {
+                            <div class="d-flex align-items-center justify-content-center bg-light" style="height: 250px;">
+                                <span class="text-muted">No Image</span>
+                            </div>
+                        }
+
+                        <div class="card-body">
+                            <h5 class="card-title">@brand.Name</h5>
+                            <p class="card-text">Products: @brand.CountOfProduct</p>
+                        </div>
+
+                        <div class="card-footer d-flex flex-wrap gap-2 border-top">
+                        @if(CanMange){
+                            <a asp-action="Edit" asp-route-id="@brand.Id" class="btn btn-sm btn-outline-warning">Edit</a>
+                            <a asp-action="Delete" asp-route-id="@brand.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+                        }
+                        <a asp-action="Details" asp-route-id="@brand.Id" class="btn btn-sm btn-outline-info">Details</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
